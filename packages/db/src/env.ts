@@ -4,6 +4,9 @@ import { z } from "zod";
 export const env = createEnv({
   server: {
     DATABASE_URL: z.string().url(),
+    // Login for the `forge_mcp_readonly` role (see `mcp-readonly.ts`). Unset
+    // disables the officer MCP database tools; there is no fallback.
+    MCP_READONLY_DATABASE_URL: z.string().url().optional(),
   },
   runtimeEnv: process.env,
   // Tests never reach the services these validate, so a checkout without a

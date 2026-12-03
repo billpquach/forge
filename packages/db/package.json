@@ -17,6 +17,14 @@
       "default": "./src/schemas/*.ts"
     },
     "./env": "./src/env.ts",
+    "./mcp-readonly": {
+      "types": "./dist/mcp-readonly.d.ts",
+      "default": "./src/mcp-readonly.ts"
+    },
+    "./readonly-client": {
+      "types": "./dist/readonly-client.d.ts",
+      "default": "./src/readonly-client.ts"
+    },
     "./testing": {
       "types": "./dist/testing.d.ts",
       "default": "./src/testing.ts"
@@ -31,6 +39,7 @@
     "format": "prettier --check . --ignore-path ../../.gitignore",
     "generate": "pnpm with-env drizzle-kit generate && prettier --write \"drizzle/meta/*.json\"",
     "lint": "eslint",
+    "mcp-readonly": "pnpm with-env tsx scripts/mcp-readonly-role.ts",
     "migrate": "pnpm with-env drizzle-kit migrate",
     "push": "pnpm with-env drizzle-kit push",
     "preflight:issues": "pnpm with-env tsx scripts/preflight-issues.ts",

@@ -30,3 +30,18 @@ export type {
   McpCallOptions,
   McpToolCallEvent,
 } from "./utils/mcp/gateway";
+export {
+  describeTable,
+  describeTableInputSchema,
+  listTables,
+  queryDatabase,
+  queryDatabaseInputSchema,
+} from "./utils/mcp/sql-tools";
+export type {
+  McpColumnDescription,
+  McpConstraintDescription,
+  McpSqlToolContext,
+  McpTableAccess,
+  McpTableDescription,
+  McpTableSummary,
+} from "./utils/mcp/sql-tools";

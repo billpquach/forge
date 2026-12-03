@@ -16,6 +16,7 @@
     "db:bootstrap": "pnpm --filter=@forge/db with-env tsx scripts/bootstrap-superadmin.ts",
     "db:club-roles": "pnpm --filter=@forge/db classify:club-roles",
     "db:generate": "pnpm --filter=@forge/db generate",
+    "db:mcp-readonly": "pnpm --filter=@forge/db mcp-readonly",
     "db:migrate": "pnpm --filter=@forge/db migrate",
     "db:pull": "pnpm --filter=@forge/db with-env tsx scripts/get_prod_db.ts",
     "db:push": "turbo -F @forge/db push",
