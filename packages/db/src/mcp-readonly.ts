@@ -102,15 +102,17 @@ export interface McpReadonlyGrantSummary {
 
 async function ensureRole(client: ClientBase) {
   // Roles are cluster-wide while grants are per database, so the role often
-  // already exists (another database, an earlier run). Concurrent runs on one
-  // cluster race on CREATE ROLE, which the exception handler absorbs.
+  // already exists (another database, an earlier run). Two first runs at once
+  // (the db and api test suites on a fresh server) race on CREATE ROLE: the
+  // second blocks on the first's uncommitted row, then fails with
+  // unique_violation rather than duplicate_object. Either means it exists.
   await client.query(`
     DO $$
     BEGIN
       IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${MCP_READONLY_ROLE}') THEN
         CREATE ROLE ${MCP_READONLY_ROLE} NOLOGIN;
       END IF;
-    EXCEPTION WHEN duplicate_object THEN NULL;
+    EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL;
     END
     $$;
   `);
